@@ -1,0 +1,18 @@
+{
+  "name": "AmpForge Guitar Studio",
+  "short_name": "AmpForge",
+  "description": "Multi-track Guitar Amp Simulator, 16-Slot FX Pedalboard, 28 Amp Models, 16 Cabs x 5 Mics, FLAC/Audio Studio DAW",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0f13",
+  "theme_color": "#0d0f13",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
