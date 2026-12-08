@@ -1,0 +1,73 @@
+name: Build Android 9+ APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies & build web bundle (Chrome 74 / Android 9 target)
+        run: |
+          pnpm install
+          pnpm build
+
+      - name: Generate Capacitor Android project (minSdk 24 -> Android 9 Pie supported)
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure Android 9 permissions, minSdkVersion 24, and WebView Audio Capture
+        run: python3 scripts/configure-android9.py
+
+      - name: Build Debug APK (Installable on Android 9+)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../AmpForge-Guitar-Studio-android9plus.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmpForge-Guitar-Studio-android9plus-apk
+          path: AmpForge-Guitar-Studio-android9plus.apk
+
+      - name: Publish Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: AmpForge Guitar Studio v1.0.${{ github.run_number }} (Android 9+ APK)
+          body: |
+            Installable Android 9+ (API 24+) Debug APK of **AmpForge Guitar Studio**:
+            - 28 Guitar & Bass Tube Amp Models
+            - 16 Speaker Cabinets x 5 Studio Mics x 3 Mic Positions
+            - 46 Guitar Stompboxes & Studio FX (up to 16 slots per track)
+            - Upload your own `.flac`, `.wav`, `.mp3`, `.m4a`, `.ogg` files
+            - Live Hi-Z Guitar/Mic monitoring, Multi-track Recording, Chromatic Tuner, DI Riff Audition & WAV Export
+          files: AmpForge-Guitar-Studio-android9plus.apk
