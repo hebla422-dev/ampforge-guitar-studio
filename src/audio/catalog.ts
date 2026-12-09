@@ -126,22 +126,22 @@ export interface CabSpec {
 }
 
 export const CAB_MODELS: CabSpec[] = [
-  { id: '1x10Celestion', name: '1x10 Brit Compact', size: '1x10', lowResHz: 145, lowResDb: 3.5, midDipHz: 580, midDipDb: -2.0, conePeakHz: 2800, conePeakDb: 4.5, hiCutHz: 4900, hpHz: 105, boxDecayMs: 14 },
-  { id: '1x12Celestion', name: '1x12 Brit Open-Back', size: '1x12', lowResHz: 120, lowResDb: 4.0, midDipHz: 520, midDipDb: -2.5, conePeakHz: 2550, conePeakDb: 5.0, hiCutHz: 5100, hpHz: 88, boxDecayMs: 18 },
-  { id: '1x12JensonAlnico', name: '1x12 Vintage Alnico Bell', size: '1x12', lowResHz: 130, lowResDb: 3.0, midDipHz: 620, midDipDb: -3.5, conePeakHz: 3300, conePeakDb: 6.0, hiCutHz: 5800, hpHz: 95, boxDecayMs: 16 },
-  { id: '1x12TweedDeluxe', name: '1x12 Tweed Deluxe Combo', size: '1x12', lowResHz: 135, lowResDb: 4.5, midDipHz: 500, midDipDb: -1.5, conePeakHz: 2300, conePeakDb: 4.5, hiCutHz: 4700, hpHz: 92, boxDecayMs: 19 },
-  { id: '2x12Celestion', name: '2x12 Brit Classic Twin', size: '2x12', lowResHz: 112, lowResDb: 4.8, midDipHz: 480, midDipDb: -2.8, conePeakHz: 2650, conePeakDb: 5.2, hiCutHz: 5200, hpHz: 80, boxDecayMs: 21 },
-  { id: '2x12Jenson', name: '2x12 American Twin Open', size: '2x12', lowResHz: 108, lowResDb: 4.2, midDipHz: 560, midDipDb: -4.0, conePeakHz: 3450, conePeakDb: 5.5, hiCutHz: 6100, hpHz: 78, boxDecayMs: 20 },
-  { id: '2x12Roland', name: '2x12 Stereo Jazz Clean', size: '2x12', lowResHz: 98, lowResDb: 2.5, midDipHz: 650, midDipDb: -1.5, conePeakHz: 3800, conePeakDb: 3.5, hiCutHz: 7400, hpHz: 65, boxDecayMs: 15 },
-  { id: '2x12Soldano', name: '2x12 Boutique Closed', size: '2x12', lowResHz: 106, lowResDb: 5.5, midDipHz: 460, midDipDb: -3.0, conePeakHz: 2700, conePeakDb: 5.8, hiCutHz: 5300, hpHz: 76, boxDecayMs: 22 },
-  { id: '4x10JensonVintage', name: '4x10 Tweed Bassman', size: '4x10', lowResHz: 118, lowResDb: 4.5, midDipHz: 540, midDipDb: -2.2, conePeakHz: 2950, conePeakDb: 4.8, hiCutHz: 5500, hpHz: 82, boxDecayMs: 22 },
-  { id: '4x12CelestionVintage30', name: '4x12 Vintage-30 Rock Stack', size: '4x12', lowResHz: 102, lowResDb: 5.5, midDipHz: 440, midDipDb: -3.5, conePeakHz: 2850, conePeakDb: 6.5, hiCutHz: 5200, hpHz: 75, boxDecayMs: 24 },
-  { id: '4x12EVH', name: '4x12 Arena Greenback Stack', size: '4x12', lowResHz: 108, lowResDb: 5.0, midDipHz: 470, midDipDb: -2.2, conePeakHz: 2450, conePeakDb: 5.8, hiCutHz: 4850, hpHz: 78, boxDecayMs: 23 },
-  { id: '4x12EnglXXL', name: '4x12 Oversized Metal XXL', size: '4x12', lowResHz: 90, lowResDb: 6.5, midDipHz: 410, midDipDb: -4.2, conePeakHz: 3000, conePeakDb: 6.2, hiCutHz: 5400, hpHz: 68, boxDecayMs: 26 },
-  { id: '4x12MesaBoogie', name: '4x12 Rectifier Slant Stack', size: '4x12', lowResHz: 95, lowResDb: 6.2, midDipHz: 430, midDipDb: -4.0, conePeakHz: 2900, conePeakDb: 6.4, hiCutHz: 5300, hpHz: 70, boxDecayMs: 25 },
-  { id: 'orangeClassic', name: '4x12 Citrus Birch Closed', size: '4x12', lowResHz: 98, lowResDb: 6.0, midDipHz: 460, midDipDb: -1.8, conePeakHz: 2200, conePeakDb: 5.2, hiCutHz: 4600, hpHz: 72, boxDecayMs: 25 },
-  { id: 'twinCab', name: '2x12 Classic Combo Open', size: '2x12', lowResHz: 112, lowResDb: 3.8, midDipHz: 550, midDipDb: -3.5, conePeakHz: 3200, conePeakDb: 5.0, hiCutHz: 5900, hpHz: 80, boxDecayMs: 19 },
-  { id: '8x10Ampeg', name: '8x10 Classic Bass Fridge', size: '8x10', lowResHz: 68, lowResDb: 7.0, midDipHz: 360, midDipDb: -2.0, conePeakHz: 1650, conePeakDb: 4.0, hiCutHz: 3800, hpHz: 38, boxDecayMs: 28 },
+  { id: '1x10Celestion', name: '1x10 Brit Compact', size: '1x10', lowResHz: 135, lowResDb: 2.2, midDipHz: 480, midDipDb: -2.0, conePeakHz: 1850, conePeakDb: 2.2, hiCutHz: 4200, hpHz: 100, boxDecayMs: 14 },
+  { id: '1x12Celestion', name: '1x12 Brit Open-Back', size: '1x12', lowResHz: 118, lowResDb: 2.6, midDipHz: 450, midDipDb: -2.2, conePeakHz: 1750, conePeakDb: 2.4, hiCutHz: 4400, hpHz: 88, boxDecayMs: 18 },
+  { id: '1x12JensonAlnico', name: '1x12 Vintage Alnico Bell', size: '1x12', lowResHz: 125, lowResDb: 2.2, midDipHz: 520, midDipDb: -2.8, conePeakHz: 2100, conePeakDb: 2.5, hiCutHz: 4800, hpHz: 92, boxDecayMs: 16 },
+  { id: '1x12TweedDeluxe', name: '1x12 Tweed Deluxe Combo', size: '1x12', lowResHz: 130, lowResDb: 3.0, midDipHz: 460, midDipDb: -1.8, conePeakHz: 1600, conePeakDb: 2.5, hiCutHz: 4000, hpHz: 90, boxDecayMs: 19 },
+  { id: '2x12Celestion', name: '2x12 Brit Classic Twin', size: '2x12', lowResHz: 110, lowResDb: 3.0, midDipHz: 430, midDipDb: -2.4, conePeakHz: 1800, conePeakDb: 2.4, hiCutHz: 4500, hpHz: 82, boxDecayMs: 21 },
+  { id: '2x12Jenson', name: '2x12 American Twin Open', size: '2x12', lowResHz: 106, lowResDb: 2.8, midDipHz: 500, midDipDb: -3.2, conePeakHz: 2200, conePeakDb: 2.2, hiCutHz: 5100, hpHz: 78, boxDecayMs: 20 },
+  { id: '2x12Roland', name: '2x12 Stereo Jazz Clean', size: '2x12', lowResHz: 96, lowResDb: 2.0, midDipHz: 560, midDipDb: -1.5, conePeakHz: 2400, conePeakDb: 1.5, hiCutHz: 5800, hpHz: 68, boxDecayMs: 15 },
+  { id: '2x12Soldano', name: '2x12 Boutique Closed', size: '2x12', lowResHz: 104, lowResDb: 3.2, midDipHz: 420, midDipDb: -2.5, conePeakHz: 1850, conePeakDb: 2.6, hiCutHz: 4500, hpHz: 78, boxDecayMs: 22 },
+  { id: '4x10JensonVintage', name: '4x10 Tweed Bassman', size: '4x10', lowResHz: 114, lowResDb: 2.8, midDipHz: 480, midDipDb: -2.0, conePeakHz: 1950, conePeakDb: 2.2, hiCutHz: 4700, hpHz: 82, boxDecayMs: 22 },
+  { id: '4x12CelestionVintage30', name: '4x12 Vintage-30 Rock Stack', size: '4x12', lowResHz: 100, lowResDb: 3.4, midDipHz: 410, midDipDb: -2.8, conePeakHz: 1900, conePeakDb: 2.8, hiCutHz: 4500, hpHz: 78, boxDecayMs: 24 },
+  { id: '4x12EVH', name: '4x12 Arena Greenback Stack', size: '4x12', lowResHz: 106, lowResDb: 3.2, midDipHz: 440, midDipDb: -2.0, conePeakHz: 1700, conePeakDb: 2.6, hiCutHz: 4200, hpHz: 80, boxDecayMs: 23 },
+  { id: '4x12EnglXXL', name: '4x12 Oversized Metal XXL', size: '4x12', lowResHz: 92, lowResDb: 3.6, midDipHz: 390, midDipDb: -3.2, conePeakHz: 2000, conePeakDb: 2.6, hiCutHz: 4600, hpHz: 74, boxDecayMs: 26 },
+  { id: '4x12MesaBoogie', name: '4x12 Rectifier Slant Stack', size: '4x12', lowResHz: 96, lowResDb: 3.5, midDipHz: 400, midDipDb: -3.0, conePeakHz: 1950, conePeakDb: 2.6, hiCutHz: 4550, hpHz: 75, boxDecayMs: 25 },
+  { id: 'orangeClassic', name: '4x12 Citrus Birch Closed', size: '4x12', lowResHz: 98, lowResDb: 3.5, midDipHz: 430, midDipDb: -1.8, conePeakHz: 1550, conePeakDb: 2.6, hiCutHz: 3950, hpHz: 75, boxDecayMs: 25 },
+  { id: 'twinCab', name: '2x12 Classic Combo Open', size: '2x12', lowResHz: 110, lowResDb: 2.6, midDipHz: 500, midDipDb: -2.8, conePeakHz: 2050, conePeakDb: 2.2, hiCutHz: 4950, hpHz: 80, boxDecayMs: 19 },
+  { id: '8x10Ampeg', name: '8x10 Classic Bass Fridge', size: '8x10', lowResHz: 72, lowResDb: 4.0, midDipHz: 340, midDipDb: -2.0, conePeakHz: 1200, conePeakDb: 2.2, hiCutHz: 3400, hpHz: 42, boxDecayMs: 28 },
 ];
 
 export interface MicSpec {
@@ -155,11 +155,11 @@ export interface MicSpec {
 }
 
 export const MIC_MODELS: MicSpec[] = [
-  { id: 'shureSM57', name: 'Dynamic 57 (Punchy Mid)', hpHz: 85, presHz: 3600, presDb: 4.5, airDb: -2.5, lowWarmDb: 1.0 },
-  { id: 'neumannU87', name: 'Condenser 87 (Studio Air)', hpHz: 45, presHz: 4800, presDb: 2.0, airDb: 3.5, lowWarmDb: 1.5 },
-  { id: 'royer121', name: 'Ribbon 121 (Warm Fat)', hpHz: 50, presHz: 2200, presDb: -1.0, airDb: -5.5, lowWarmDb: 4.2 },
-  { id: 'akg414', name: 'Condenser 414 (Crisp Hi-Fi)', hpHz: 40, presHz: 5500, presDb: 2.5, airDb: 4.2, lowWarmDb: 0.5 },
-  { id: 'electrovoiceRE20', name: 'Broadcast RE-20 (Tight Flat)', hpHz: 42, presHz: 3100, presDb: 1.0, airDb: -0.5, lowWarmDb: 2.0 },
+  { id: 'shureSM57', name: 'Dynamic 57 (Warm Punch)', hpHz: 82, presHz: 2400, presDb: 1.6, airDb: -2.0, lowWarmDb: 1.2 },
+  { id: 'neumannU87', name: 'Condenser 87 (Smooth Studio)', hpHz: 50, presHz: 2900, presDb: 1.0, airDb: 0.5, lowWarmDb: 1.6 },
+  { id: 'royer121', name: 'Ribbon 121 (Silky Warm Fat)', hpHz: 52, presHz: 1700, presDb: 0.5, airDb: -4.5, lowWarmDb: 3.2 },
+  { id: 'akg414', name: 'Condenser 414 (Clear Balanced)', hpHz: 45, presHz: 3200, presDb: 1.2, airDb: 1.0, lowWarmDb: 0.8 },
+  { id: 'electrovoiceRE20', name: 'Broadcast RE-20 (Tight Flat)', hpHz: 46, presHz: 2200, presDb: 0.6, airDb: -1.5, lowWarmDb: 1.8 },
 ];
 
 export const MIC_POSITIONS: EnumOption[] = [
@@ -262,7 +262,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
       { id: 'micModel', name: 'Microphone', type: 'enum', default: 'shureSM57', options: MIC_OPTIONS },
       { id: 'micPosition', name: 'Mic Position', type: 'enum', default: 'onAxis', options: MIC_POSITIONS },
       { id: 'lowCut', name: 'Low Cut', type: 'float', min: 20, max: 200, step: 1, default: 60, unit: 'Hz' },
-      { id: 'hiCut', name: 'Hi Cut', type: 'float', min: 3000, max: 14000, step: 50, default: 9500, unit: 'Hz' },
+      { id: 'hiCut', name: 'Hi Cut', type: 'float', min: 2400, max: 9000, step: 50, default: 5200, unit: 'Hz' },
       { id: 'level', name: 'Output', type: 'float', min: -12, max: 12, step: 0.5, default: 0, unit: 'dB', bipolar: true },
     ],
   },
@@ -438,15 +438,15 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     name: 'Noise Gate / Expander',
     shortName: 'NOISE GATE',
     category: 'dynamics',
-    description: 'Fast tight noise gate to eliminate single-coil hum & high-gain hiss',
+    description: 'Smooth expander noise gate to tame single-coil hum & high-gain hiss',
     accent: '#06b6d4',
     chassis: '#13262c',
     width: 'md',
     params: [
-      { id: 'threshold', name: 'Threshold', type: 'float', min: -80, max: -10, step: 1, default: -48, unit: 'dB' },
-      { id: 'attack', name: 'Attack', type: 'float', min: 1, max: 50, step: 1, default: 5, unit: 'ms' },
-      { id: 'release', name: 'Release', type: 'float', min: 20, max: 500, step: 5, default: 120, unit: 'ms' },
-      { id: 'range', name: 'Reduction', type: 'float', min: -80, max: 0, step: 1, default: -60, unit: 'dB' },
+      { id: 'threshold', name: 'Threshold', type: 'float', min: -80, max: -10, step: 1, default: -52, unit: 'dB' },
+      { id: 'attack', name: 'Attack', type: 'float', min: 1, max: 50, step: 1, default: 6, unit: 'ms' },
+      { id: 'release', name: 'Release', type: 'float', min: 20, max: 500, step: 5, default: 160, unit: 'ms' },
+      { id: 'range', name: 'Reduction', type: 'float', min: -45, max: 0, step: 1, default: -24, unit: 'dB' },
     ],
   },
   {
@@ -513,8 +513,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     chassis: '#13202e',
     width: 'sm',
     params: [
-      { id: 'ceiling', name: 'Ceiling', type: 'float', min: -12, max: -0.1, step: 0.1, default: -1.0, unit: 'dB' },
-      { id: 'boost', name: 'Input Boost', type: 'float', min: 0, max: 18, step: 0.5, default: 3.0, unit: 'dB' },
+      { id: 'ceiling', name: 'Ceiling', type: 'float', min: -12, max: -0.1, step: 0.1, default: -2.0, unit: 'dB' },
+      { id: 'boost', name: 'Input Boost', type: 'float', min: 0, max: 12, step: 0.5, default: 2.0, unit: 'dB' },
     ],
   },
   {
@@ -598,7 +598,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     params: [
       { id: 'sensitivity', name: 'Sens', type: 'float', min: 0, max: 10, step: 0.1, default: 6.0 },
       { id: 'rate', name: 'LFO Sweep', type: 'float', min: 0, max: 8, step: 0.1, default: 1.6, unit: 'Hz' },
-      { id: 'resonance', name: 'Peak Q', type: 'float', min: 1, max: 16, step: 0.5, default: 6.5 },
+      { id: 'resonance', name: 'Peak Q', type: 'float', min: 1, max: 10, step: 0.5, default: 5.5 },
       { id: 'range', name: 'Range', type: 'float', min: 0, max: 10, step: 0.1, default: 6.5 },
     ],
   },
@@ -618,7 +618,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
         { value: 'bandpass', label: 'Band-Pass' },
       ]},
       { id: 'cutoff', name: 'Cutoff', type: 'float', min: 100, max: 12000, step: 20, default: 2400, unit: 'Hz' },
-      { id: 'resonance', name: 'Resonance', type: 'float', min: 0.5, max: 15, step: 0.2, default: 2.0 },
+      { id: 'resonance', name: 'Resonance', type: 'float', min: 0.5, max: 10, step: 0.2, default: 2.0 },
     ],
   },
   {
@@ -634,8 +634,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
       { id: 'rate', name: 'Rate', type: 'float', min: 0.1, max: 6, step: 0.1, default: 1.2, unit: 'Hz' },
       { id: 'depth', name: 'Depth', type: 'float', min: 0, max: 10, step: 0.1, default: 5.5 },
       { id: 'lowFilter', name: 'Low Cut', type: 'float', min: 20, max: 600, step: 10, default: 100, unit: 'Hz' },
-      { id: 'highFilter', name: 'Hi Cut', type: 'float', min: 1500, max: 12000, step: 100, default: 7500, unit: 'Hz' },
-      { id: 'mix', name: 'E.Level', type: 'float', min: 0, max: 100, step: 1, default: 48, unit: '%' },
+      { id: 'highFilter', name: 'Hi Cut', type: 'float', min: 1500, max: 8000, step: 100, default: 6000, unit: 'Hz' },
+      { id: 'mix', name: 'E.Level', type: 'float', min: 0, max: 100, step: 1, default: 42, unit: '%' },
     ],
   },
   {
@@ -654,7 +654,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
         { value: '3', label: 'Mode 3 (Wide)' },
         { value: '4', label: 'Mode 4 (Lush)' },
       ]},
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 55, unit: '%' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 48, unit: '%' },
     ],
   },
   {
@@ -736,8 +736,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     params: [
       { id: 'rate', name: 'Rate', type: 'float', min: 0.05, max: 4, step: 0.05, default: 0.4, unit: 'Hz' },
       { id: 'depth', name: 'Depth', type: 'float', min: 0, max: 10, step: 0.1, default: 6.0 },
-      { id: 'feedback', name: 'Feedback', type: 'float', min: -85, max: 85, step: 5, default: 55, unit: '%', bipolar: true },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 50, unit: '%' },
+      { id: 'feedback', name: 'Feedback', type: 'float', min: -75, max: 75, step: 5, default: 48, unit: '%', bipolar: true },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 45, unit: '%' },
     ],
   },
   {
@@ -751,7 +751,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'rate', name: 'Rate', type: 'float', min: 0.5, max: 14, step: 0.1, default: 5.0, unit: 'Hz' },
-      { id: 'depth', name: 'Depth', type: 'float', min: 0, max: 100, step: 1, default: 60, unit: '%' },
+      { id: 'depth', name: 'Depth', type: 'float', min: 0, max: 100, step: 1, default: 55, unit: '%' },
       { id: 'wave', name: 'Wave', type: 'enum', default: 'sine', options: [
         { value: 'sine', label: 'Sine (Bias)' },
         { value: 'triangle', label: 'Triangle' },
@@ -770,7 +770,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'sm',
     params: [
       { id: 'rate', name: 'Rate', type: 'float', min: 0.1, max: 8, step: 0.1, default: 1.5, unit: 'Hz' },
-      { id: 'depth', name: 'Width', type: 'float', min: 0, max: 100, step: 1, default: 75, unit: '%' },
+      { id: 'depth', name: 'Width', type: 'float', min: 0, max: 100, step: 1, default: 70, unit: '%' },
     ],
   },
   {
@@ -784,9 +784,9 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'time', name: 'Time', type: 'float', min: 30, max: 1500, step: 5, default: 360, unit: 'ms' },
-      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 90, step: 1, default: 38, unit: '%' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 500, max: 12000, step: 100, default: 4800, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 32, unit: '%' },
+      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 85, step: 1, default: 35, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 500, max: 6000, step: 100, default: 3800, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 28, unit: '%' },
     ],
   },
   {
@@ -800,9 +800,9 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'time', name: 'Time', type: 'float', min: 40, max: 1500, step: 5, default: 375, unit: 'ms' },
-      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 90, step: 1, default: 42, unit: '%' },
-      { id: 'tone', name: 'Filter', type: 'float', min: 500, max: 10000, step: 100, default: 3800, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 35, unit: '%' },
+      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 85, step: 1, default: 38, unit: '%' },
+      { id: 'tone', name: 'Filter', type: 'float', min: 500, max: 6000, step: 100, default: 3400, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 30, unit: '%' },
     ],
   },
   {
@@ -823,9 +823,9 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
         { value: '1.5', label: '1/4 Dotted' },
         { value: '2', label: '1/2' },
       ]},
-      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 90, step: 1, default: 42, unit: '%' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 600, max: 10000, step: 100, default: 4200, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 35, unit: '%' },
+      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 85, step: 1, default: 38, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 600, max: 6000, step: 100, default: 3600, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 30, unit: '%' },
     ],
   },
   {
@@ -839,8 +839,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'time', name: 'Interval', type: 'float', min: 150, max: 1400, step: 10, default: 520, unit: 'ms' },
-      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 85, step: 1, default: 48, unit: '%' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 45, unit: '%' },
+      { id: 'feedback', name: 'Feedback', type: 'float', min: 0, max: 80, step: 1, default: 44, unit: '%' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 40, unit: '%' },
     ],
   },
   {
@@ -854,8 +854,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'dwell', name: 'Dwell', type: 'float', min: 0.3, max: 4.5, step: 0.1, default: 1.8, unit: 's' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 1000, max: 10000, step: 100, default: 4200, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 32, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 1000, max: 6000, step: 100, default: 3600, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 28, unit: '%' },
     ],
   },
   {
@@ -868,10 +868,10 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     chassis: '#241736',
     width: 'md',
     params: [
-      { id: 'decay', name: 'Decay', type: 'float', min: 1.0, max: 8.0, step: 0.2, default: 4.2, unit: 's' },
-      { id: 'shimmer', name: 'Shimmer', type: 'float', min: 0, max: 100, step: 1, default: 55, unit: '%' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 1200, max: 12000, step: 100, default: 6500, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 42, unit: '%' },
+      { id: 'decay', name: 'Decay', type: 'float', min: 1.0, max: 7.5, step: 0.2, default: 4.0, unit: 's' },
+      { id: 'shimmer', name: 'Shimmer', type: 'float', min: 0, max: 100, step: 1, default: 48, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 1200, max: 6500, step: 100, default: 4800, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 38, unit: '%' },
     ],
   },
   {
@@ -891,10 +891,10 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
         { value: 'hall', label: 'Concert Hall' },
         { value: 'cathedral', label: 'Cathedral' },
       ]},
-      { id: 'decay', name: 'Decay', type: 'float', min: 0.4, max: 6.5, step: 0.1, default: 2.2, unit: 's' },
+      { id: 'decay', name: 'Decay', type: 'float', min: 0.4, max: 6.5, step: 0.1, default: 2.0, unit: 's' },
       { id: 'predelay', name: 'Pre-Delay', type: 'float', min: 0, max: 120, step: 2, default: 18, unit: 'ms' },
-      { id: 'damping', name: 'Damping', type: 'float', min: 1000, max: 12000, step: 100, default: 5500, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 28, unit: '%' },
+      { id: 'damping', name: 'Damping', type: 'float', min: 1000, max: 6500, step: 100, default: 4400, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 26, unit: '%' },
     ],
   },
   {
@@ -908,8 +908,8 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'size', name: 'Size', type: 'float', min: 0.5, max: 5.0, step: 0.1, default: 2.0, unit: 's' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 1000, max: 10000, step: 100, default: 5200, unit: 'Hz' },
-      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 30, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 1000, max: 6000, step: 100, default: 4200, unit: 'Hz' },
+      { id: 'mix', name: 'Mix', type: 'float', min: 0, max: 100, step: 1, default: 26, unit: '%' },
     ],
   },
   {
@@ -923,9 +923,9 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     width: 'md',
     params: [
       { id: 'direct', name: 'Direct', type: 'float', min: 0, max: 100, step: 1, default: 85, unit: '%' },
-      { id: 'sub1', name: '-1 Oct', type: 'float', min: 0, max: 100, step: 1, default: 55, unit: '%' },
-      { id: 'octUp', name: '+1 Oct', type: 'float', min: 0, max: 100, step: 1, default: 25, unit: '%' },
-      { id: 'tone', name: 'Tone', type: 'float', min: 400, max: 8000, step: 100, default: 3200, unit: 'Hz' },
+      { id: 'sub1', name: '-1 Oct', type: 'float', min: 0, max: 100, step: 1, default: 50, unit: '%' },
+      { id: 'octUp', name: '+1 Oct', type: 'float', min: 0, max: 100, step: 1, default: 20, unit: '%' },
+      { id: 'tone', name: 'Tone', type: 'float', min: 400, max: 5000, step: 100, default: 2800, unit: 'Hz' },
     ],
   },
   {
@@ -938,7 +938,7 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     chassis: '#291522',
     width: 'sm',
     params: [
-      { id: 'width', name: 'Width', type: 'float', min: 0, max: 100, step: 1, default: 70, unit: '%' },
+      { id: 'width', name: 'Width', type: 'float', min: 0, max: 100, step: 1, default: 65, unit: '%' },
       { id: 'delayMs', name: 'Spread', type: 'float', min: 5, max: 35, step: 1, default: 16, unit: 'ms' },
     ],
   },
@@ -947,12 +947,12 @@ export const EFFECTS_CATALOG: EffectSpec[] = [
     name: 'Clean Boost / Utility',
     shortName: 'CLEAN BOOST',
     category: 'pitch',
-    description: 'Transparent solo volume boost (-24dB to +24dB) & polarity invert',
+    description: 'Transparent solo volume boost (-18dB to +14dB) & polarity invert',
     accent: '#fb7185',
     chassis: '#26171b',
     width: 'sm',
     params: [
-      { id: 'gainDb', name: 'Gain', type: 'float', min: -24, max: 24, step: 0.5, default: 6, unit: 'dB', bipolar: true },
+      { id: 'gainDb', name: 'Gain', type: 'float', min: -18, max: 14, step: 0.5, default: 4, unit: 'dB', bipolar: true },
       { id: 'phaseInvert', name: 'Phase', type: 'enum', default: 'normal', options: [
         { value: 'normal', label: 'Normal (0°)' },
         { value: 'invert', label: 'Invert (180°)' },
@@ -1006,10 +1006,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Clean',
     description: 'Sparkling California clean with optical compression & surf spring reverb',
     effects: [
-      { slug: 'rossCompr', bypass: false, params: { sustain: 4.0, level: 6.2 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 2.8, bass: 5.5, mid: 4.5, treble: 6.8, presence: 5.8, volume: 6.8 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Jenson', micModel: 'neumannU87', micPosition: 'onAxis', lowCut: 65, hiCut: 10500, level: 0 } },
-      { slug: 'springReverb2', bypass: false, params: { dwell: 2.1, tone: 4600, mix: 34 } },
+      { slug: 'rossCompr', bypass: false, params: { sustain: 4.0, level: 6.0 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 2.8, bass: 5.5, mid: 4.8, treble: 6.2, presence: 5.2, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Jenson', micModel: 'neumannU87', micPosition: 'onAxis', lowCut: 65, hiCut: 5200, level: 0 } },
+      { slug: 'springReverb2', bypass: false, params: { dwell: 2.0, tone: 3600, mix: 28 } },
     ],
   },
   {
@@ -1018,11 +1018,11 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Clean',
     description: 'Pristine solid-state stereo clean with Dimension chorus & subtle plate',
     effects: [
-      { slug: 'la2aCompr', bypass: false, params: { peakReduction: 3.5, gain: 5.8, mode: 'compress' } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'jazzStereo120', drive: 1.5, bass: 5.5, mid: 5.2, treble: 6.2, presence: 5.5, volume: 7.0 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Roland', micModel: 'akg414', micPosition: 'onAxis', lowCut: 55, hiCut: 12000, level: 0 } },
-      { slug: 'dimensionD', bypass: false, params: { mode: '3', mix: 58 } },
-      { slug: 'univerb', bypass: false, params: { size: 2.2, tone: 5800, mix: 25 } },
+      { slug: 'la2aCompr', bypass: false, params: { peakReduction: 3.5, gain: 5.5, mode: 'compress' } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'jazzStereo120', drive: 1.5, bass: 5.5, mid: 5.2, treble: 5.8, presence: 5.0, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Roland', micModel: 'akg414', micPosition: 'onAxis', lowCut: 55, hiCut: 5600, level: 0 } },
+      { slug: 'dimensionD', bypass: false, params: { mode: '3', mix: 48 } },
+      { slug: 'univerb', bypass: false, params: { size: 2.0, tone: 4400, mix: 22 } },
     ],
   },
   {
@@ -1031,10 +1031,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Blues',
     description: 'Green Tube Screamer pushing a breaking-up 4x10 Tweed Bassman',
     effects: [
-      { slug: 'tubeScreamer2', bypass: false, params: { drive: 5.2, tone: 6.4, level: 7.2 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'tweedBassman', drive: 5.4, bass: 5.8, mid: 6.4, treble: 6.2, presence: 5.4, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x10JensonVintage', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 75, hiCut: 8800, level: 0 } },
-      { slug: 'springReverb2', bypass: false, params: { dwell: 1.6, tone: 3800, mix: 26 } },
+      { slug: 'tubeScreamer2', bypass: false, params: { drive: 4.8, tone: 5.8, level: 6.5 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'tweedBassman', drive: 5.2, bass: 5.6, mid: 6.2, treble: 5.8, presence: 5.0, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x10JensonVintage', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 75, hiCut: 5000, level: 0 } },
+      { slug: 'springReverb2', bypass: false, params: { dwell: 1.6, tone: 3400, mix: 24 } },
     ],
   },
   {
@@ -1043,10 +1043,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Blues',
     description: 'Expressive Blues Driver into Boutique XTC Ch.1 Sparkle & 1x12 Alnico',
     effects: [
-      { slug: 'bossBD2', bypass: false, params: { gain: 5.8, tone: 5.6, level: 6.4 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'xtcCh1M2', drive: 4.5, bass: 5.2, mid: 6.0, treble: 5.8, presence: 5.0, volume: 6.6 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12JensonAlnico', micModel: 'royer121', micPosition: 'offAxis', lowCut: 80, hiCut: 8500, level: 0 } },
-      { slug: 'ddelay', bypass: false, params: { time: 330, feedback: 28, tone: 3600, mix: 22 } },
+      { slug: 'bossBD2', bypass: false, params: { gain: 5.4, tone: 5.4, level: 6.0 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'xtcCh1M2', drive: 4.4, bass: 5.2, mid: 5.8, treble: 5.6, presence: 5.0, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12JensonAlnico', micModel: 'royer121', micPosition: 'offAxis', lowCut: 80, hiCut: 4800, level: 0 } },
+      { slug: 'ddelay', bypass: false, params: { time: 330, feedback: 26, tone: 3400, mix: 20 } },
     ],
   },
   {
@@ -1055,11 +1055,11 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Classic Rock',
     description: 'Class-A jangly overdrive with optical tremolo and studio room reverb',
     effects: [
-      { slug: 'rossCompr', bypass: false, params: { sustain: 4.5, level: 6.0 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britAC30', drive: 5.6, bass: 4.8, mid: 6.2, treble: 7.2, presence: 6.5, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Celestion', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 80, hiCut: 9500, level: 0 } },
-      { slug: 'tremolo', bypass: false, params: { rate: 4.8, depth: 38, wave: 'sine' } },
-      { slug: 'reverbHybrid', bypass: false, params: { space: 'room', decay: 1.4, predelay: 12, damping: 6200, mix: 24 } },
+      { slug: 'rossCompr', bypass: false, params: { sustain: 4.2, level: 6.0 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britAC30', drive: 5.4, bass: 5.0, mid: 6.0, treble: 6.4, presence: 5.6, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Celestion', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 80, hiCut: 5000, level: 0 } },
+      { slug: 'tremolo', bypass: false, params: { rate: 4.8, depth: 36, wave: 'sine' } },
+      { slug: 'reverbHybrid', bypass: false, params: { space: 'room', decay: 1.4, predelay: 12, damping: 4400, mix: 22 } },
     ],
   },
   {
@@ -1068,9 +1068,9 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Classic Rock',
     description: 'Classic cranked JTM-45 British rock roar with 4x12 Greenback stack',
     effects: [
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJTM45', drive: 7.2, bass: 5.5, mid: 6.8, treble: 6.4, presence: 6.0, volume: 6.8 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EVH', micModel: 'royer121', micPosition: 'onAxis', lowCut: 75, hiCut: 8600, level: 0 } },
-      { slug: 'reverbHybrid', bypass: false, params: { space: 'chamber', decay: 1.7, predelay: 16, damping: 5000, mix: 20 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJTM45', drive: 6.8, bass: 5.5, mid: 6.4, treble: 5.8, presence: 5.4, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EVH', micModel: 'royer121', micPosition: 'onAxis', lowCut: 75, hiCut: 4800, level: 0 } },
+      { slug: 'reverbHybrid', bypass: false, params: { space: 'chamber', decay: 1.6, predelay: 16, damping: 4200, mix: 20 } },
     ],
   },
   {
@@ -1079,25 +1079,23 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Classic Rock',
     description: 'Tube-boosted JCM-800 through 4x12 V30 with stereo chorus & ping-pong solo delay',
     effects: [
-      { slug: 'expGate', bypass: false, params: { threshold: -52, attack: 4, release: 100, range: -65 } },
-      { slug: 'tubeScreamer2', bypass: false, params: { drive: 3.0, tone: 6.5, level: 8.0 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJCM800', drive: 7.6, bass: 5.6, mid: 6.6, treble: 6.8, presence: 6.5, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12CelestionVintage30', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 85, hiCut: 9000, level: 0 } },
-      { slug: 'bossCE5', bypass: false, params: { rate: 1.0, depth: 4.0, lowFilter: 150, highFilter: 7000, mix: 28 } },
-      { slug: 'pingpongDelay', bypass: false, params: { time: 410, feedback: 34, tone: 4200, mix: 26 } },
+      { slug: 'tubeScreamer2', bypass: false, params: { drive: 2.8, tone: 5.8, level: 6.8 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJCM800', drive: 7.0, bass: 5.6, mid: 6.4, treble: 6.0, presence: 5.5, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12CelestionVintage30', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 80, hiCut: 4900, level: 0 } },
+      { slug: 'bossCE5', bypass: false, params: { rate: 1.0, depth: 3.8, lowFilter: 150, highFilter: 5500, mix: 24 } },
+      { slug: 'pingpongDelay', bypass: false, params: { time: 410, feedback: 32, tone: 3400, mix: 24 } },
     ],
   },
   {
     id: 'modern-5150-djent',
     name: 'Modern 5150 Tight Metal',
     category: 'Metal & High Gain',
-    description: 'Gate + Tube Boost + 5150 High-Gain + 4x12 Oversized Metal Stack + 7-Band EQ',
+    description: 'Tube Boost + 5150 High-Gain + 4x12 Oversized Metal Stack + 7-Band EQ',
     effects: [
-      { slug: 'expGate', bypass: false, params: { threshold: -44, attack: 2, release: 75, range: -75 } },
-      { slug: 'tubeScreamer2', bypass: false, params: { drive: 1.5, tone: 7.2, level: 8.5 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'modern5150', drive: 7.4, bass: 5.4, mid: 6.0, treble: 6.8, presence: 7.2, volume: 6.2 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EnglXXL', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 95, hiCut: 8200, level: 0 } },
-      { slug: 'bossGE7', bypass: false, params: { b100: 1.5, b200: -1.5, b400: -2.0, b800: 1.0, b1600: 2.5, b3200: 2.0, b6400: 0.5, level: 0 } },
+      { slug: 'tubeScreamer2', bypass: false, params: { drive: 1.5, tone: 6.4, level: 6.8 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'modern5150', drive: 6.8, bass: 5.4, mid: 5.8, treble: 6.0, presence: 5.8, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EnglXXL', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 90, hiCut: 4800, level: 0 } },
+      { slug: 'bossGE7', bypass: false, params: { b100: 1.5, b200: -1.5, b400: -2.0, b800: 1.0, b1600: 1.5, b3200: 0.5, b6400: -1.5, level: 0 } },
     ],
   },
   {
@@ -1106,10 +1104,9 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Metal & High Gain',
     description: 'Scooped modern Rectifier wall of sound with 4x12 Recto Slant & Stereo Spreader',
     effects: [
-      { slug: 'expGate', bypass: false, params: { threshold: -46, attack: 3, release: 90, range: -70 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'rectoCh3', drive: 8.0, bass: 6.5, mid: 3.8, treble: 7.2, presence: 7.0, volume: 6.2 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12MesaBoogie', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 85, hiCut: 8500, level: 0 } },
-      { slug: 'stereoSpreader', bypass: false, params: { width: 65, delayMs: 14 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'rectoCh3', drive: 7.4, bass: 6.2, mid: 4.2, treble: 6.2, presence: 5.8, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12MesaBoogie', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 85, hiCut: 4800, level: 0 } },
+      { slug: 'stereoSpreader', bypass: false, params: { width: 55, delayMs: 14 } },
     ],
   },
   {
@@ -1118,11 +1115,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Metal & High Gain',
     description: 'Singing cascading Soldano-style Ch.C lead with beat-sync delay & hall verb',
     effects: [
-      { slug: 'expGate', bypass: false, params: { threshold: -50, attack: 3, release: 110, range: -65 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'slo88C', drive: 7.8, bass: 5.5, mid: 6.8, treble: 6.4, presence: 6.2, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Soldano', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 85, hiCut: 8800, level: 0 } },
-      { slug: 'beatSyncDelay', bypass: false, params: { subdiv: '0.75', feedback: 36, tone: 4000, mix: 28 } },
-      { slug: 'reverbHybrid', bypass: false, params: { space: 'hall', decay: 2.4, predelay: 24, damping: 5200, mix: 22 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'slo88C', drive: 7.2, bass: 5.4, mid: 6.4, treble: 5.8, presence: 5.5, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Soldano', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 85, hiCut: 4800, level: 0 } },
+      { slug: 'beatSyncDelay', bypass: false, params: { subdiv: '0.75', feedback: 34, tone: 3400, mix: 25 } },
+      { slug: 'reverbHybrid', bypass: false, params: { space: 'hall', decay: 2.2, predelay: 24, damping: 4200, mix: 20 } },
     ],
   },
   {
@@ -1131,10 +1127,9 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Metal & High Gain',
     description: 'High-gain Metal Zone into high-headroom clean stack for razor-sharp chugs',
     effects: [
-      { slug: 'expGate', bypass: false, params: { threshold: -46, attack: 2, release: 80, range: -72 } },
-      { slug: 'bossMT2', bypass: false, params: { distortion: 7.8, low: 4.5, mid: -5.5, midFreq: 680, high: 4.0, level: 6.5 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'hiHeadroom100', drive: 2.2, bass: 5.5, mid: 5.0, treble: 5.5, presence: 5.0, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12MesaBoogie', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 80, hiCut: 8400, level: 0 } },
+      { slug: 'bossMT2', bypass: false, params: { distortion: 7.2, low: 3.5, mid: -4.5, midFreq: 680, high: 2.5, level: 6.0 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'hiHeadroom100', drive: 2.0, bass: 5.4, mid: 5.0, treble: 5.2, presence: 4.8, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12MesaBoogie', micModel: 'shureSM57', micPosition: 'onAxis', lowCut: 80, hiCut: 4800, level: 0 } },
     ],
   },
   {
@@ -1143,10 +1138,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Metal & High Gain',
     description: 'Massive 70s Citrus Graphic 120 slammed by Big Sustain Fuzz & Sub Octaver',
     effects: [
-      { slug: 'octaver', bypass: false, params: { direct: 85, sub1: 48, octUp: 10, tone: 2600 } },
-      { slug: 'bigMuffPi', bypass: false, params: { sustain: 8.2, tone: 4.8, volume: 6.2 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'orangeGraph120', drive: 6.8, bass: 7.2, mid: 6.2, treble: 4.8, presence: 4.2, volume: 6.4 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: 'orangeClassic', micModel: 'royer121', micPosition: 'onAxis', lowCut: 55, hiCut: 7000, level: 0 } },
+      { slug: 'octaver', bypass: false, params: { direct: 85, sub1: 42, octUp: 10, tone: 2400 } },
+      { slug: 'bigMuffPi', bypass: false, params: { sustain: 7.6, tone: 4.8, volume: 6.0 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'orangeGraph120', drive: 6.2, bass: 6.8, mid: 6.0, treble: 4.8, presence: 4.2, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: 'orangeClassic', micModel: 'royer121', micPosition: 'onAxis', lowCut: 55, hiCut: 4200, level: 0 } },
     ],
   },
   {
@@ -1155,12 +1150,12 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Ambient & Mod',
     description: 'Reverse swells, Chorus, Vintage Rodent fuzz, and huge Octave Shimmer Cathedral',
     effects: [
-      { slug: 'proCoRat', bypass: false, params: { distortion: 5.8, filter: 4.5, volume: 5.8 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 3.5, bass: 5.2, mid: 5.5, treble: 6.0, presence: 5.8, volume: 6.5 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Jenson', micModel: 'neumannU87', micPosition: 'far', lowCut: 75, hiCut: 10000, level: 0 } },
-      { slug: 'bossCE5', bypass: false, params: { rate: 1.4, depth: 6.5, lowFilter: 120, highFilter: 8500, mix: 45 } },
-      { slug: 'reverser', bypass: false, params: { time: 480, feedback: 45, mix: 38 } },
-      { slug: 'shimmerReverb', bypass: false, params: { decay: 5.4, shimmer: 68, tone: 7200, mix: 48 } },
+      { slug: 'proCoRat', bypass: false, params: { distortion: 5.4, filter: 5.0, volume: 5.8 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 3.2, bass: 5.2, mid: 5.4, treble: 5.6, presence: 5.2, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '2x12Jenson', micModel: 'neumannU87', micPosition: 'far', lowCut: 75, hiCut: 5000, level: 0 } },
+      { slug: 'bossCE5', bypass: false, params: { rate: 1.4, depth: 5.8, lowFilter: 120, highFilter: 5800, mix: 38 } },
+      { slug: 'reverser', bypass: false, params: { time: 480, feedback: 42, mix: 32 } },
+      { slug: 'shimmerReverb', bypass: false, params: { decay: 4.8, shimmer: 52, tone: 4600, mix: 40 } },
     ],
   },
   {
@@ -1169,11 +1164,11 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Ambient & Mod',
     description: 'Round Vintage Fuzz into Optical Uni-Vibe and cranked Brit Plexi 45',
     effects: [
-      { slug: 'fuzzFace', bypass: false, params: { fuzz: 7.8, volume: 6.4 } },
-      { slug: 'mxrUnivibe', bypass: false, params: { speed: 2.4, intensity: 7.0, mode: 'chorus' } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJTM45', drive: 6.2, bass: 5.6, mid: 6.2, treble: 6.5, presence: 6.0, volume: 6.6 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EVH', micModel: 'shureSM57', micPosition: 'offAxis', lowCut: 75, hiCut: 8800, level: 0 } },
-      { slug: 'springReverb2', bypass: false, params: { dwell: 1.8, tone: 4000, mix: 24 } },
+      { slug: 'fuzzFace', bypass: false, params: { fuzz: 7.2, volume: 6.0 } },
+      { slug: 'mxrUnivibe', bypass: false, params: { speed: 2.4, intensity: 6.5, mode: 'chorus' } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'britJTM45', drive: 5.8, bass: 5.5, mid: 6.0, treble: 6.0, presence: 5.4, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '4x12EVH', micModel: 'shureSM57', micPosition: 'offAxis', lowCut: 75, hiCut: 4800, level: 0 } },
+      { slug: 'springReverb2', bypass: false, params: { dwell: 1.8, tone: 3400, mix: 22 } },
     ],
   },
   {
@@ -1182,10 +1177,10 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Funk & Indie',
     description: 'Snappy 1176 compression + envelope Auto-Wah + bright Twin Clean',
     effects: [
-      { slug: 'compr1176', bypass: false, params: { input: 6.5, output: 5.8, attack: 2, release: 140, ratio: '8' } },
-      { slug: 'autoWah', bypass: false, params: { sensitivity: 7.2, rate: 2.2, resonance: 7.5, range: 7.5 } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 2.2, bass: 4.5, mid: 5.5, treble: 7.4, presence: 6.5, volume: 6.8 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12JensonAlnico', micModel: 'akg414', micPosition: 'onAxis', lowCut: 90, hiCut: 11000, level: 0 } },
+      { slug: 'compr1176', bypass: false, params: { input: 6.0, output: 5.5, attack: 2, release: 140, ratio: '8' } },
+      { slug: 'autoWah', bypass: false, params: { sensitivity: 6.8, rate: 2.2, resonance: 5.5, range: 6.8 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'americanTwin', drive: 2.2, bass: 4.8, mid: 5.4, treble: 6.4, presence: 5.6, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12JensonAlnico', micModel: 'akg414', micPosition: 'onAxis', lowCut: 85, hiCut: 5200, level: 0 } },
     ],
   },
   {
@@ -1194,11 +1189,11 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Funk & Indie',
     description: 'Warm tape saturation + BBD Pitch Vibrato + 1x12 Tweed Combo',
     effects: [
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'tweedBassman', drive: 3.4, bass: 5.0, mid: 5.8, treble: 5.2, presence: 4.2, volume: 6.8 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12TweedDeluxe', micModel: 'royer121', micPosition: 'offAxis', lowCut: 85, hiCut: 7200, level: 0 } },
-      { slug: 'bossVB2', bypass: false, params: { rate: 3.8, depth: 4.8, mix: 100 } },
-      { slug: 'tapeSimulator', bypass: false, params: { drive: 5.2, wow: 4.2, tone: 5.0, mix: 85 } },
-      { slug: 'springReverb2', bypass: false, params: { dwell: 2.2, tone: 3400, mix: 36 } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'tweedBassman', drive: 3.4, bass: 5.0, mid: 5.8, treble: 5.2, presence: 4.4, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '1x12TweedDeluxe', micModel: 'royer121', micPosition: 'offAxis', lowCut: 80, hiCut: 4400, level: 0 } },
+      { slug: 'bossVB2', bypass: false, params: { rate: 3.8, depth: 4.5, mix: 100 } },
+      { slug: 'tapeSimulator', bypass: false, params: { drive: 4.8, wow: 3.8, tone: 5.0, mix: 80 } },
+      { slug: 'springReverb2', bypass: false, params: { dwell: 2.0, tone: 3200, mix: 30 } },
     ],
   },
   {
@@ -1207,9 +1202,9 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Clean',
     description: 'Acoustic Dreadnought body simulator with LA-2A leveler & warm studio room',
     effects: [
-      { slug: 'acSimulator', bypass: false, params: { mode: 'standard', body: 6.8, top: 6.2, level: 7.0 } },
+      { slug: 'acSimulator', bypass: false, params: { mode: 'standard', body: 6.4, top: 5.8, level: 6.5 } },
       { slug: 'la2aCompr', bypass: false, params: { peakReduction: 4.0, gain: 5.5, mode: 'compress' } },
-      { slug: 'reverbHybrid', bypass: false, params: { space: 'chamber', decay: 1.9, predelay: 14, damping: 6500, mix: 28 } },
+      { slug: 'reverbHybrid', bypass: false, params: { space: 'chamber', decay: 1.8, predelay: 14, damping: 4600, mix: 24 } },
     ],
   },
   {
@@ -1218,9 +1213,9 @@ export const FACTORY_PRESETS: RigPreset[] = [
     category: 'Bass',
     description: 'Classic tube bass warmth with 1176 punch & massive 8x10 Fridge cabinet',
     effects: [
-      { slug: 'compr1176', bypass: false, params: { input: 6.0, output: 6.0, attack: 6, release: 180, ratio: '4' } },
-      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'ampegAxis', drive: 4.4, bass: 6.8, mid: 6.2, treble: 5.2, presence: 4.5, volume: 6.8 } },
-      { slug: 'guitarCab', bypass: false, params: { cabModel: '8x10Ampeg', micModel: 'electrovoiceRE20', micPosition: 'onAxis', lowCut: 35, hiCut: 5200, level: 0 } },
+      { slug: 'compr1176', bypass: false, params: { input: 5.8, output: 5.6, attack: 6, release: 180, ratio: '4' } },
+      { slug: 'proAmpHead', bypass: false, params: { ampModel: 'ampegAxis', drive: 4.2, bass: 6.4, mid: 6.0, treble: 5.2, presence: 4.5, volume: 6.5 } },
+      { slug: 'guitarCab', bypass: false, params: { cabModel: '8x10Ampeg', micModel: 'electrovoiceRE20', micPosition: 'onAxis', lowCut: 38, hiCut: 3600, level: 0 } },
     ],
   },
 ];
