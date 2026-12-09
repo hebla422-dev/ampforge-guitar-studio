@@ -29,7 +29,7 @@ mpath.write_text(mtxt)
 # 3. Write pro Android 9 MainActivity.java optimized for iRig + Wired Headphones & Wired Speakers
 act_path = pathlib.Path("android/app/src/main/java/com/ampforge/guitarstudio/MainActivity.java")
 act_path.parent.mkdir(parents=True, exist_ok=True)
-act_path.write_text("""package com.ampforge.guitarstudio;
+act_path.write_text(r"""package com.ampforge.guitarstudio;
 
 import android.Manifest;
 import android.content.BroadcastReceiver;
@@ -55,6 +55,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
     private static final int REQ_STUDIO_PERMS = 1001;
@@ -116,7 +117,6 @@ public class MainActivity extends BridgeActivity {
             public void onReceive(Context context, Intent intent) {
                 String action = intent.getAction();
                 if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(action)) {
-                    // 3.5mm jack pulled out -> tell JS to immediately mute live monitoring to stop speaker feedback!
                     evalJs("window.__ampforgeAudioBecomingNoisy && window.__ampforgeAudioBecomingNoisy();");
                 } else if (Intent.ACTION_HEADSET_PLUG.equals(action)) {
                     int state = intent.getIntExtra("state", -1);
@@ -130,7 +130,11 @@ public class MainActivity extends BridgeActivity {
         IntentFilter filter = new IntentFilter();
         filter.addAction(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
         filter.addAction(Intent.ACTION_HEADSET_PLUG);
-        registerReceiver(audioBroadcastReceiver, filter);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(audioBroadcastReceiver, filter, Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(audioBroadcastReceiver, filter);
+        }
     }
 
     private void evalJs(final String script) {
@@ -193,7 +197,14 @@ public class MainActivity extends BridgeActivity {
                     if (f != null) frames = Integer.parseInt(f);
                 }
             } catch (Exception ignored) {}
-            return "{\"sampleRate\":" + sr + ",\"framesPerBuffer\":" + frames + "}";
+            try {
+                JSONObject obj = new JSONObject();
+                obj.put("sampleRate", sr);
+                obj.put("framesPerBuffer", frames);
+                return obj.toString();
+            } catch (Exception e) {
+                return "{}";
+            }
         }
 
         @JavascriptInterface
