@@ -14,7 +14,7 @@ interface PedalCardProps {
   onRemove: () => void;
 }
 
-export const PedalCard: React.FC<PedalCardProps> = ({
+export const PedalCard: React.FC<PedalCardProps> = React.memo(({
   instance, index, total, onUpdateParam, onToggleBypass, onMove, onDuplicate, onRemove,
 }) => {
   const spec = EFFECTS_BY_SLUG[instance.slug];
@@ -110,4 +110,4 @@ export const PedalCard: React.FC<PedalCardProps> = ({
       </div>
     </div>
   );
-};
+});

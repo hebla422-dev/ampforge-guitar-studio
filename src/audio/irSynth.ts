@@ -34,7 +34,7 @@ export function getCabinetIR(
   const mic = MIC_MODELS.find((m) => m.id === micId) || MIC_MODELS[0];
 
   const sr = ctx.sampleRate;
-  const durationSec = position === 'far' ? 0.085 : 0.042;
+  const durationSec = position === 'far' ? 0.062 : 0.028;
   const length = Math.max(512, Math.floor(sr * durationSec));
   const buf = ctx.createBuffer(2, length, sr);
 
