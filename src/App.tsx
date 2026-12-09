@@ -56,7 +56,7 @@ import { TunerModal } from './components/TunerModal';
 const MAX_FX_PER_CHAIN = 16;
 const PX_PER_SEC = 28;
 const CUSTOM_PRESETS_KEY = 'ampforge_custom_presets_v1';
-const SESSION_SAVE_KEY = 'ampforge_studio_session_v2';
+const SESSION_SAVE_KEY = 'ampforge_studio_session_v3';
 const TRACK_COLORS = ['#f97316', '#3b82f6', '#22c55e', '#a855f7', '#ec4899', '#06b6d4'];
 
 function instantiatePreset(preset: RigPreset): ChainEffectInstance[] {
@@ -324,7 +324,7 @@ export const App: React.FC = () => {
     setLatencyInfo(studioEngine.getLatencyInfo());
     notify(
       q === 'ultra-low'
-        ? 'Ultra-Low Latency ON (0ms Cab Cascade + 0ms Limiters)'
+        ? 'Low-Latency Warm Mode ON (2x Oversample + 36dB/oct 0ms Cab)'
         : q === 'balanced'
         ? 'Balanced Mode (2x Oversampling + Fast IR Cab)'
         : 'Studio HQ Mode (4x Oversampling + Full IR Cab)'
@@ -705,8 +705,8 @@ export const App: React.FC = () => {
         <div className="brand-group">
           <div className="brand-badge">AF</div>
           <div>
-            <div className="brand-title">AmpForge v2</div>
-            <div className="brand-sub">iRig Pro • Android 9 • 28 Amps • 46 FX</div>
+            <div className="brand-title">AmpForge v3</div>
+            <div className="brand-sub">Studio Tone v3 • Ear-Safe • iRig • FLAC</div>
           </div>
         </div>
 
@@ -749,7 +749,7 @@ export const App: React.FC = () => {
           <button
             className={`btn ${showPracticeBar ? 'btn-cyan' : ''}`}
             onClick={() => setShowPracticeBar((v) => !v)}
-            title="Drums, Guitar Looper, Speed & A-B Loop"
+            title="Drums, Guitar Looper, Song Vol, Speed & A-B Loop"
           >
             <Disc size={13} /> Jam / Loop
           </button>
@@ -823,16 +823,37 @@ export const App: React.FC = () => {
         </div>
 
         <div className="irig-group">
-          <span className="irig-label">Gate</span>
+          <span className="irig-label" style={{ color: '#4ade80' }}>Master {Math.round(inputRig.masterVolume * 100)}%</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.02}
+            value={inputRig.masterVolume}
+            onChange={(e) => updateInputRig({ masterVolume: Number(e.target.value) })}
+            style={{ width: 76, accentColor: '#22c55e' }}
+            title="Ear-Safe Master Volume (brickwall limited at -2.6 dBFS max)"
+          />
+        </div>
+
+        <div className="irig-group">
+          <button
+            className={`mini-btn ${inputRig.inputAutoLevel ? 'active-mon' : ''}`}
+            onClick={() => updateInputRig({ inputAutoLevel: !inputRig.inputAutoLevel })}
+            title="Smooth Optical Input Auto-Leveler (evens out quiet & loud guitar playing)"
+          >
+            Leveler {inputRig.inputAutoLevel ? 'ON' : 'OFF'}
+          </button>
+          <span className="irig-label">Expander</span>
           <select
             className="irig-select"
             value={inputRig.gatePreset}
             onChange={(e) => updateInputRig({ gatePreset: e.target.value as InputGatePreset })}
           >
-            <option value="off">Off</option>
-            <option value="soft">Soft (-56dB)</option>
-            <option value="tight">Tight (-45dB)</option>
-            <option value="metal">Metal (-36dB)</option>
+            <option value="off">Off (Natural)</option>
+            <option value="soft">Gentle (-62dB)</option>
+            <option value="tight">Tight (-50dB)</option>
+            <option value="metal">Metal (-40dB)</option>
           </select>
         </div>
 
@@ -873,9 +894,9 @@ export const App: React.FC = () => {
             className="irig-select"
             value={dspQuality}
             onChange={(e) => handleChangeLatencyProfile(e.target.value as DspQuality)}
-            title="DSP Latency Profile"
+            title="DSP Quality & Latency Profile"
           >
-            <option value="ultra-low">Ultra-Low (0ms DSP)</option>
+            <option value="ultra-low">Low-Latency (2x + 36dB Cab)</option>
             <option value="balanced">Balanced (2x + IR)</option>
             <option value="hq">Studio HQ (4x + IR)</option>
           </select>
@@ -969,6 +990,23 @@ export const App: React.FC = () => {
                 </span>
               </>
             )}
+          </div>
+
+          <div className="irig-group">
+            <span className="irig-label" style={{ color: '#60a5fa' }}>Song Vol</span>
+            <input
+              type="range"
+              min={0}
+              max={1.2}
+              step={0.05}
+              value={tracks.find((t) => t.kind === 'backing')?.volume ?? 0.85}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setTracks((prev) => prev.map((t) => (t.kind === 'backing' ? { ...t, volume: v } : t)));
+              }}
+              style={{ width: 62, accentColor: '#60a5fa' }}
+              title="Uploaded .FLAC Backing Song Volume"
+            />
           </div>
 
           <div className="irig-group">
@@ -1170,7 +1208,7 @@ export const App: React.FC = () => {
                 value={currentAmpId}
                 onChange={(e) => { if (e.target.value) handleQuickSwapAmp(e.target.value); }}
               >
-                <option value="">28 Amp Models...</option>
+                <option value="">29 Amp Models...</option>
                 {(['Clean', 'British Crunch', 'High Gain', 'Boutique', 'Bass'] as const).map((fam) => (
                   <optgroup key={fam} label={`${fam} Amps`}>
                     {AMP_MODELS.filter((a) => a.family === fam).map((a) => (
@@ -1249,7 +1287,7 @@ export const App: React.FC = () => {
                 <Plus size={28} color="#ff5a36" />
                 <div style={{ fontWeight: 800, fontSize: 13 }}>Add Amp / Pedal</div>
                 <div style={{ fontSize: 10, color: '#94a3b8', textAlign: 'center', padding: '0 10px' }}>
-                  28 Amps • 16 Cabs • 46 Studio FX
+                  29 Amps • 16 Cabs • 46 Studio FX
                 </div>
               </button>
             )}

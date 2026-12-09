@@ -50,9 +50,11 @@ export type LooperState = 'empty' | 'recording' | 'playing' | 'overdubbing' | 's
 export interface InputRigSettings {
   inputGainDb: number;
   gatePreset: InputGatePreset;
+  inputAutoLevel: boolean;
   outputMode: OutputMode;
   monoSum: boolean;
   autoMuteOnUnplug: boolean;
+  masterVolume: number;
   deviceId: string;
 }
 
@@ -179,6 +181,8 @@ export class StudioAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private speakerToneFilter: BiquadFilterNode | null = null;
+  private masterBrickwallLimiter: DynamicsCompressorNode | null = null;
+  private masterSafetyCeiling: GainNode | null = null;
   private masterSoftLimiter: WaveShaperNode | null = null;
   private masterPanicGain: GainNode | null = null;
   private masterAnalyser: AnalyserNode | null = null;
@@ -193,16 +197,19 @@ export class StudioAudioEngine {
   private inputTrimGain: GainNode | null = null;
   private inputGateNode: GainNode | null = null;
   private inputMeterAnalyser: AnalyserNode | null = null;
+  private inputLevelerComp: DynamicsCompressorNode | null = null;
   private inputSoftLimiter: WaveShaperNode | null = null;
   private micRouterGain: GainNode | null = null;
   private monitoredTrackId: string | null = null;
 
   private inputSettings: InputRigSettings = {
-    inputGainDb: 8,
-    gatePreset: 'tight',
+    inputGainDb: 4,
+    gatePreset: 'off',
+    inputAutoLevel: true,
     outputMode: 'headphones',
     monoSum: false,
     autoMuteOnUnplug: true,
+    masterVolume: 0.62,
     deviceId: '',
   };
 
@@ -307,16 +314,26 @@ export class StudioAudioEngine {
       }
 
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.92;
+      this.masterGain.gain.value = this.inputSettings.masterVolume;
 
       this.speakerToneFilter = this.ctx.createBiquadFilter();
       this.speakerToneFilter.type = 'lowpass';
-      this.speakerToneFilter.frequency.value = 18000;
+      this.speakerToneFilter.frequency.value = 10500;
       this.speakerToneFilter.Q.value = 0.7;
+
+      this.masterBrickwallLimiter = this.ctx.createDynamicsCompressor();
+      this.masterBrickwallLimiter.threshold.value = -4.0;
+      this.masterBrickwallLimiter.knee.value = 4.0;
+      this.masterBrickwallLimiter.ratio.value = 20;
+      this.masterBrickwallLimiter.attack.value = 0.001;
+      this.masterBrickwallLimiter.release.value = 0.085;
 
       this.masterSoftLimiter = this.ctx.createWaveShaper();
       this.masterSoftLimiter.curve = makeZeroLatencyLimiterCurve();
-      this.masterSoftLimiter.oversample = 'none';
+      this.masterSoftLimiter.oversample = '2x';
+
+      this.masterSafetyCeiling = this.ctx.createGain();
+      this.masterSafetyCeiling.gain.value = 0.92;
 
       this.masterPanicGain = this.ctx.createGain();
       this.masterPanicGain.gain.value = this.panicMuted ? 0 : 1;
@@ -335,8 +352,10 @@ export class StudioAudioEngine {
       this.looperGain.connect(this.masterGain);
 
       this.masterGain.connect(this.speakerToneFilter);
-      this.speakerToneFilter.connect(this.masterSoftLimiter);
-      this.masterSoftLimiter.connect(this.masterPanicGain);
+      this.speakerToneFilter.connect(this.masterBrickwallLimiter);
+      this.masterBrickwallLimiter.connect(this.masterSoftLimiter);
+      this.masterSoftLimiter.connect(this.masterSafetyCeiling);
+      this.masterSafetyCeiling.connect(this.masterPanicGain);
       this.masterPanicGain.connect(this.masterAnalyser);
       this.masterAnalyser.connect(this.ctx.destination);
 
@@ -460,14 +479,14 @@ export class StudioAudioEngine {
     const outMs = (((this.ctx as unknown as { outputLatency?: number })?.outputLatency || 0) * 1000);
     const hwMs = (this.hardwareFrames / sr) * 1000;
     const quality = getDspQuality();
-    const dspAdd = quality === 'ultra-low' ? 0 : quality === 'balanced' ? 6 : 11;
+    const dspAdd = quality === 'ultra-low' ? 6 : quality === 'balanced' ? 11 : 15;
     const est = Math.round((baseMs > 0 ? baseMs + outMs : hwMs * 2) + dspAdd);
     return {
       sampleRate: sr,
       hardwareFrames: this.hardwareFrames,
       baseLatencyMs: Math.round(baseMs * 10) / 10,
       outputLatencyMs: Math.round(outMs * 10) / 10,
-      estTotalMs: Math.max(4, est),
+      estTotalMs: Math.max(6, est),
       quality,
     };
   }
@@ -529,9 +548,10 @@ export class StudioAudioEngine {
     const isSpeakers = this.inputSettings.outputMode === 'wired-speakers';
 
     if (this.speakerToneFilter) {
-      this.speakerToneFilter.frequency.setTargetAtTime(isSpeakers ? 7600 : 18500, t, 0.02);
+      this.speakerToneFilter.frequency.setTargetAtTime(isSpeakers ? 6500 : 10500, t, 0.02);
     }
     if (this.masterGain) {
+      this.masterGain.gain.setTargetAtTime(Math.max(0, Math.min(1.0, this.inputSettings.masterVolume)), t, 0.015);
       this.masterGain.channelCount = this.inputSettings.monoSum ? 1 : 2;
       this.masterGain.channelCountMode = this.inputSettings.monoSum ? 'explicit' : 'max';
     }
@@ -550,6 +570,10 @@ export class StudioAudioEngine {
     if (this.inputTrimGain) {
       this.inputTrimGain.gain.setTargetAtTime(dbToLin(this.inputSettings.inputGainDb), t, 0.015);
     }
+    if (this.inputLevelerComp) {
+      this.inputLevelerComp.ratio.setTargetAtTime(this.inputSettings.inputAutoLevel ? 2.4 : 1.0, t, 0.02);
+      this.inputLevelerComp.threshold.setTargetAtTime(this.inputSettings.inputAutoLevel ? -24 : 0, t, 0.02);
+    }
     if (this.inputSettings.gatePreset === 'off' && this.inputGateNode) {
       this.inputGateOpen = true;
       this.inputGateNode.gain.setTargetAtTime(1, t, 0.01);
@@ -559,9 +583,9 @@ export class StudioAudioEngine {
   private getInputGateThresholdDb(): number {
     const spkOffset = this.inputSettings.outputMode === 'wired-speakers' ? 3 : 0;
     switch (this.inputSettings.gatePreset) {
-      case 'soft': return -56 + spkOffset;
-      case 'tight': return -45 + spkOffset;
-      case 'metal': return -36 + spkOffset;
+      case 'soft': return -62 + spkOffset;
+      case 'tight': return -50 + spkOffset;
+      case 'metal': return -40 + spkOffset;
       default: return -120;
     }
   }
@@ -643,9 +667,16 @@ export class StudioAudioEngine {
     this.inputGateNode = ctx.createGain();
     this.inputGateNode.gain.value = 1.0;
 
+    this.inputLevelerComp = ctx.createDynamicsCompressor();
+    this.inputLevelerComp.threshold.value = this.inputSettings.inputAutoLevel ? -24 : 0;
+    this.inputLevelerComp.knee.value = 22;
+    this.inputLevelerComp.ratio.value = this.inputSettings.inputAutoLevel ? 2.4 : 1.0;
+    this.inputLevelerComp.attack.value = 0.01;
+    this.inputLevelerComp.release.value = 0.16;
+
     this.inputSoftLimiter = ctx.createWaveShaper();
     this.inputSoftLimiter.curve = makeZeroLatencyLimiterCurve();
-    this.inputSoftLimiter.oversample = 'none';
+    this.inputSoftLimiter.oversample = '2x';
 
     this.micRouterGain = ctx.createGain();
     this.micRouterGain.gain.value = 1.0;
@@ -653,7 +684,8 @@ export class StudioAudioEngine {
     this.micSource.connect(this.inputHpFilter);
     this.inputHpFilter.connect(this.inputTrimGain);
     this.inputTrimGain.connect(this.inputMeterAnalyser);
-    this.inputTrimGain.connect(this.inputGateNode);
+    this.inputTrimGain.connect(this.inputLevelerComp);
+    this.inputLevelerComp.connect(this.inputGateNode);
     this.inputGateNode.connect(this.inputSoftLimiter);
     this.inputSoftLimiter.connect(this.micRouterGain);
 
@@ -688,7 +720,7 @@ export class StudioAudioEngine {
       const open = db >= hyst;
       if (open !== this.inputGateOpen) {
         this.inputGateOpen = open;
-        this.inputGateNode.gain.setTargetAtTime(open ? 1.0 : 0.0004, this.ctx.currentTime, open ? 0.003 : 0.08);
+        this.inputGateNode.gain.setTargetAtTime(open ? 1.0 : 0.1, this.ctx.currentTime, open ? 0.006 : 0.16);
       }
     }, 22);
   }
@@ -700,6 +732,7 @@ export class StudioAudioEngine {
     }
     try {
       this.micRouterGain?.disconnect();
+      this.inputLevelerComp?.disconnect();
       this.inputSoftLimiter?.disconnect();
       this.inputGateNode?.disconnect();
       this.inputMeterAnalyser?.disconnect();
@@ -719,6 +752,7 @@ export class StudioAudioEngine {
     this.inputTrimGain = null;
     this.inputGateNode = null;
     this.inputMeterAnalyser = null;
+    this.inputLevelerComp = null;
     this.inputSoftLimiter = null;
     this.micRouterGain = null;
   }
@@ -1320,10 +1354,10 @@ export class StudioAudioEngine {
     const offline = new OfflineAC(2, Math.ceil(totalSec * sr), sr);
 
     const masterGain = offline.createGain();
-    masterGain.gain.value = 0.88;
+    masterGain.gain.value = 0.85;
     const limiter = offline.createDynamicsCompressor();
-    limiter.threshold.value = -1.5;
-    limiter.ratio.value = 18;
+    limiter.threshold.value = -2.5;
+    limiter.ratio.value = 20;
     masterGain.connect(limiter);
     limiter.connect(offline.destination);
 
