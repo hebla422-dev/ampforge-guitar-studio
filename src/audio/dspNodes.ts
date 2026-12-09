@@ -1,4 +1,4 @@
-import { AMP_MODELS, ChainEffectInstance } from './catalog';
+import { AMP_MODELS, CAB_MODELS, ChainEffectInstance, MIC_MODELS } from './catalog';
 import { getCabinetIR, getReverbIR } from './irSynth';
 
 export interface LiveEffectNode {
@@ -6,6 +6,74 @@ export interface LiveEffectNode {
   output: GainNode;
   update: (params: Record<string, number | string | boolean>, bpm: number, bypass: boolean) => void;
   dispose: () => void;
+}
+
+export type DspQuality = 'ultra-low' | 'balanced' | 'hq';
+let currentQuality: DspQuality =
+  typeof navigator !== 'undefined' && /Android|Mobile/i.test(navigator.userAgent) ? 'ultra-low' : 'balanced';
+
+export function setDspQuality(q: DspQuality): void {
+  currentQuality = q;
+}
+
+export function getDspQuality(): DspQuality {
+  return currentQuality;
+}
+
+function getEffectiveOversample(ctx: BaseAudioContext): OverSampleType {
+  if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext) return '4x';
+  if (currentQuality === 'ultra-low') return 'none';
+  if (currentQuality === 'balanced') return '2x';
+  return '4x';
+}
+
+function useZeroLatencyCab(ctx: BaseAudioContext): boolean {
+  if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext) return false;
+  return currentQuality === 'ultra-low';
+}
+
+export function makeZeroLatencyLimiterCurve(): Float32Array<ArrayBuffer> {
+  return makeDriveCurve('tape', 1.4, 0);
+}
+
+function buildZeroLatencyCabCascade(ctx: BaseAudioContext, input: AudioNode, output: AudioNode) {
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.Q.value = 0.85;
+  const lowRes = ctx.createBiquadFilter(); lowRes.type = 'peaking'; lowRes.Q.value = 1.6;
+  const midDip = ctx.createBiquadFilter(); midDip.type = 'peaking'; midDip.Q.value = 1.2;
+  const conePeak = ctx.createBiquadFilter(); conePeak.type = 'peaking'; conePeak.Q.value = 1.8;
+  const micPres = ctx.createBiquadFilter(); micPres.type = 'peaking'; micPres.Q.value = 1.4;
+  const lp1 = ctx.createBiquadFilter(); lp1.type = 'lowpass'; lp1.Q.value = 0.9;
+  const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.value = 0.7;
+
+  input.connect(hp);
+  hp.connect(lowRes);
+  lowRes.connect(midDip);
+  midDip.connect(conePeak);
+  conePeak.connect(micPres);
+  micPres.connect(lp1);
+  lp1.connect(lp2);
+  lp2.connect(output);
+
+  return (cabId: string, micId: string, position: string, userLowCut: number, userHiCut: number) => {
+    const t = ctx.currentTime;
+    const cab = CAB_MODELS.find((c) => c.id === cabId) || CAB_MODELS[9];
+    const mic = MIC_MODELS.find((m) => m.id === micId) || MIC_MODELS[0];
+    const posBright = position === 'onAxis' ? 1.0 : position === 'offAxis' ? 0.78 : 0.7;
+    const posAirOffset = position === 'onAxis' ? 0 : position === 'offAxis' ? -2.5 : -4.0;
+
+    hp.frequency.setTargetAtTime(Math.max(userLowCut, cab.hpHz, mic.hpHz), t, 0.015);
+    lowRes.frequency.setTargetAtTime(cab.lowResHz, t, 0.015);
+    lowRes.gain.setTargetAtTime(cab.lowResDb + mic.lowWarmDb * 0.45, t, 0.015);
+    midDip.frequency.setTargetAtTime(cab.midDipHz, t, 0.015);
+    midDip.gain.setTargetAtTime(cab.midDipDb, t, 0.015);
+    conePeak.frequency.setTargetAtTime(cab.conePeakHz, t, 0.015);
+    conePeak.gain.setTargetAtTime(cab.conePeakDb * posBright, t, 0.015);
+    micPres.frequency.setTargetAtTime(mic.presHz, t, 0.015);
+    micPres.gain.setTargetAtTime(mic.presDb + posAirOffset * 0.5, t, 0.015);
+    const effHi = Math.min(userHiCut, cab.hiCutHz * (position === 'onAxis' ? 1.08 : position === 'offAxis' ? 0.85 : 0.78));
+    lp1.frequency.setTargetAtTime(effHi, t, 0.015);
+    lp2.frequency.setTargetAtTime(Math.min(12000, effHi * 1.18), t, 0.015);
+  };
 }
 
 const curveCache = new Map<string, Float32Array<ArrayBuffer>>();
@@ -150,7 +218,7 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
 
     const stage1Gain = ctx.createGain();
     const stage1Shape = ctx.createWaveShaper();
-    stage1Shape.oversample = '4x';
+    stage1Shape.oversample = getEffectiveOversample(ctx);
 
     const interLp = ctx.createBiquadFilter();
     interLp.type = 'lowpass';
@@ -158,13 +226,11 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
 
     const stage2Gain = ctx.createGain();
     const stage2Shape = ctx.createWaveShaper();
-    stage2Shape.oversample = '4x';
+    stage2Shape.oversample = getEffectiveOversample(ctx);
 
-    const sagComp = ctx.createDynamicsCompressor();
-    sagComp.threshold.value = -16;
-    sagComp.knee.value = 18;
-    sagComp.attack.value = 0.008;
-    sagComp.release.value = 0.12;
+    const sagComp = ctx.createWaveShaper();
+    sagComp.oversample = getEffectiveOversample(ctx);
+    sagComp.curve = makeDriveCurve('tape', 1.25, 0.08);
 
     const bassEq = ctx.createBiquadFilter();
     bassEq.type = 'lowshelf';
@@ -181,9 +247,11 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
 
     const masterGain = ctx.createGain();
 
-    const cabConvolver = hasBuiltInCab ? ctx.createConvolver() : null;
+    const zeroLatCab = hasBuiltInCab && useZeroLatencyCab(ctx);
+    const cabConvolver = hasBuiltInCab && !zeroLatCab ? ctx.createConvolver() : null;
     const cabWet = hasBuiltInCab ? ctx.createGain() : null;
     const cabDry = hasBuiltInCab ? ctx.createGain() : null;
+    const updateComboCascade = zeroLatCab && cabWet ? buildZeroLatencyCabCascade(ctx, masterGain, cabWet) : null;
     let lastCabKey = '';
 
     innerIn.connect(preHp);
@@ -201,11 +269,13 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
     presEq.connect(postLp);
     postLp.connect(masterGain);
 
-    if (hasBuiltInCab && cabConvolver && cabWet && cabDry) {
+    if (hasBuiltInCab && cabWet && cabDry) {
       masterGain.connect(cabDry);
       cabDry.connect(innerOut);
-      masterGain.connect(cabConvolver);
-      cabConvolver.connect(cabWet);
+      if (cabConvolver) {
+        masterGain.connect(cabConvolver);
+        cabConvolver.connect(cabWet);
+      }
       cabWet.connect(innerOut);
     } else {
       masterGain.connect(innerOut);
@@ -242,7 +312,7 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
           -amp.asym * 0.6
         );
 
-        sagComp.ratio.setTargetAtTime(1.5 + amp.sag * 5.0, t, 0.02);
+        sagComp.curve = makeDriveCurve('tape', 1.0 + amp.sag * 2.2, amp.asym * 0.4);
 
         bassEq.frequency.setTargetAtTime(amp.toneBassHz, t, 0.015);
         bassEq.gain.setTargetAtTime((bass - 5) * 2.4, t, 0.015);
@@ -262,17 +332,22 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
         const masterLin = (master / 10) * 1.15 * autoComp;
         masterGain.gain.setTargetAtTime(masterLin, t, 0.015);
 
-        if (hasBuiltInCab && cabConvolver && cabWet && cabDry) {
+        if (hasBuiltInCab && cabWet && cabDry) {
           const irType = str(params.irType, '2x12Jenson');
           if (irType === 'none') {
             cabWet.gain.setTargetAtTime(0, t, 0.015);
             cabDry.gain.setTargetAtTime(1, t, 0.015);
           } else {
-            cabWet.gain.setTargetAtTime(1.15, t, 0.015);
             cabDry.gain.setTargetAtTime(0, t, 0.015);
-            if (irType !== lastCabKey) {
-              lastCabKey = irType;
-              cabConvolver.buffer = getCabinetIR(ctx, irType, 'shureSM57', 'onAxis');
+            if (updateComboCascade) {
+              cabWet.gain.setTargetAtTime(0.92, t, 0.015);
+              updateComboCascade(irType, 'shureSM57', 'onAxis', 60, 9500);
+            } else if (cabConvolver) {
+              cabWet.gain.setTargetAtTime(1.15, t, 0.015);
+              if (irType !== lastCabKey) {
+                lastCabKey = irType;
+                cabConvolver.buffer = getCabinetIR(ctx, irType, 'shureSM57', 'onAxis');
+              }
             }
           }
         }
@@ -283,18 +358,33 @@ function buildAmpNode(ctx: BaseAudioContext, hasBuiltInCab: boolean): LiveEffect
 
 function buildCabinetNode(ctx: BaseAudioContext, simple: boolean): LiveEffectNode {
   return createBypassWrapper(ctx, (innerIn, innerOut) => {
+    const outGain = ctx.createGain();
+    outGain.connect(innerOut);
+
+    if (useZeroLatencyCab(ctx)) {
+      const updateCascade = buildZeroLatencyCabCascade(ctx, innerIn, outGain);
+      return {
+        apply(params) {
+          const t = ctx.currentTime;
+          const cabId = simple ? str(params.irType, '2x12Celestion') : str(params.cabModel, '4x12CelestionVintage30');
+          const micId = simple ? 'shureSM57' : str(params.micModel, 'shureSM57');
+          const pos = simple ? 'onAxis' : str(params.micPosition, 'onAxis');
+          updateCascade(cabId, micId, pos, simple ? 55 : num(params.lowCut, 60), simple ? 9500 : num(params.hiCut, 9500));
+          outGain.gain.setTargetAtTime(dbToLin(num(params.level, 0)) * 0.92, t, 0.015);
+        },
+      };
+    }
+
     const lowCut = ctx.createBiquadFilter();
     lowCut.type = 'highpass';
     const convolver = ctx.createConvolver();
     const hiCut = ctx.createBiquadFilter();
     hiCut.type = 'lowpass';
-    const outGain = ctx.createGain();
 
     innerIn.connect(lowCut);
     lowCut.connect(convolver);
     convolver.connect(hiCut);
     hiCut.connect(outGain);
-    outGain.connect(innerOut);
 
     let lastKey = '';
 
@@ -325,7 +415,7 @@ function buildDistortionPedal(ctx: BaseAudioContext, slug: string): LiveEffectNo
     prePeak.type = 'peaking';
     const inGain = ctx.createGain();
     const shaper = ctx.createWaveShaper();
-    shaper.oversample = '4x';
+    shaper.oversample = getEffectiveOversample(ctx);
     const toneLp = ctx.createBiquadFilter();
     toneLp.type = 'lowpass';
     const eqLow = ctx.createBiquadFilter();
@@ -573,7 +663,7 @@ function buildNoiseGate(ctx: BaseAudioContext): LiveEffectNode {
             isOpen ? attackSec : releaseSec
           );
         }
-      }, 15);
+      }, 24);
     }
 
     return {
@@ -766,7 +856,7 @@ function buildEqFilterPedal(ctx: BaseAudioContext, slug: string): LiveEffectNode
           const env = Math.min(1, peak * (1.2 + sens * 0.6));
           const targetHz = 360 + env * (450 + range * 260);
           bp.frequency.setTargetAtTime(targetHz, ctx.currentTime, 0.025);
-        }, 20);
+        }, 28);
       }
 
       return {
